@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEX STORE | Sneakers & Streetwear</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101010;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 20px;
+  background:#080808;
+  border-bottom:1px solid #333;
+}
+.logo{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.red{color:#ff3030}
+.hero{
+  text-align:center;
+  padding:65px 20px;
+  background:linear-gradient(145deg,#300909,#101010);
+}
+.hero h1{
+  font-size:clamp(36px,9vw,72px);
+  margin:10px 0;
+  letter-spacing:-2px;
+}
+.hero p{color:#bbb}
+.tag{
+  color:#ff4545;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:22px;
+}
+.brands{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.brand{
+  padding:25px 12px;
+  background:#1b1b1b;
+  border:1px solid #333;
+  border-radius:14px;
+  text-align:center;
+  color:white;
+  cursor:pointer;
+}
+.brand.active{
+  border-color:#ff3030;
+  background:#291111;
+}
+.brand strong{
+  display:block;
+  font-size:20px;
+}
+small{color:#aaa}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:15px;
+}
+.product{
+  border:1px solid #333;
+  border-radius:14px;
+  overflow:hidden;
+  background:#191919;
+}
+.photo{
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#333,#171717);
+  font-size:58px;
+}
+.info{padding:15px}
+.info h3{margin:8px 0}
+.price{
+  color:#ff4545;
+  font-size:21px;
+  font-weight:bold;
+}
+select,button{
+  font-family:inherit;
+  font-size:15px;
+}
+select{
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  background:#242424;
+  color:white;
+  border:1px solid #444;
+  border-radius:8px;
+}
+.order{
+  width:100%;
+  background:#20bd62;
+  border:0;
+  padding:13px;
+  border-radius:8px;
+  font-weight:bold;
+  color:#fff;
+  cursor:pointer;
+}
+footer{
+  padding:30px 20px;
+  text-align:center;
+  border-top:1px solid #333;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AEX <span class="red">STORE</span></div>
+  <span class="red">OFFICIAL</span>
+</header>
+
+<section class="hero">
+  <div class="tag">PREMIUM RETAIL</div>
+  <h1>AEX <span class="red">STORE</span></h1>
+  <p>Sneakers • Anime Streetwear</p>
+  <small>Premium Retail Shop since 2021</small>
+</section>
+
+<main>
+  <h2>Shop by brand</h2>
+
+  <div class="brands">
+    <button class="brand active"
+      onclick="showBrand('sneakers',this)">
+      <strong>Shipperz.aex</strong>
+      <small>Sneaker collection</small>
+    </button>
+
+    <button class="brand"
+      onclick="showBrand('arc',this)">
+      <strong>AEX ARC</strong>
+      <small>Anime streetwear</small>
+    </button>
+  </div>
+
+  <h2 id="heading">Sneaker Collection</h2>
+  <div id="products" class="products"></div>
+</main>
+
+<footer>
+  <strong>AEX STORE</strong>
+  <p>Shipperz.aex | AEX ARC</p>
+  <p>Orders confirmed through WhatsApp.</p>
+</footer>
+
+<script>
+const whatsapp = "916290603792";
+
+const catalogue = {
+  sneakers: [
+    {
+      name:"Retro 4",
+      price:2199,
+      sizes:["UK 6","UK 7","UK 8","UK 9","UK 10"],
+      payment:"Advance payment",
+      icon:"👟"
+    },
+    {
+      name:"Dunk",
+      price:1999,
+      sizes:["UK 6","UK 7","UK 8","UK 9","UK 10"],
+      payment:"Advance payment",
+      icon:"👟"
+    }
+  ],
+  arc: [
+    {
+      name:"Anime Graphic Tee",
+      price:749,
+      sizes:["S","M","L","XL","XXL"],
+      payment:"Full prepaid",
+      icon:"👕"
+    }
+  ]
+};
+
+let currentBrand = "sneakers";
+
+function showBrand(brand,button){
+  currentBrand = brand;
+
+  document.querySelectorAll(".brand").forEach(
+    b=>b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  document.getElementById("heading").textContent =
+    brand==="sneakers"
+    ? "Sneaker Collection"
+    : "AEX ARC Collection";
+
+  renderProducts();
+}
+
+function renderProducts(){
+  const container = document.getElementById("products");
+
+  container.innerHTML = catalogue[currentBrand]
+    .map((p,i)=>`
+      <div class="product">
+        <div class="photo">${p.icon}</div>
+        <div class="info">
+          <small>${currentBrand==="sneakers"
+            ?"Shipperz.aex":"AEX ARC"}</small>
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price}</div>
+          <small>${p.payment}</small>
+
+          <select id="size${i}">
+            ${p.sizes.map(s=>
+              `<option>${s}</option>`
+            ).join("")}
+          </select>
+
+          <button class="order"
+            onclick="orderProduct(${i})">
+            Order on WhatsApp
+          </button>
+        </div>
+      </div>
+    `).join("");
+}
+
+function orderProduct(i){
+  const p = catalogue[currentBrand][i];
+  const size = document.getElementById("size"+i).value;
+  const brand = currentBrand==="sneakers"
+    ? "Shipperz.aex" : "AEX ARC";
+
+  const message =
+    "Hi AEX STORE! I want to place an order.\n\n"+
+    "Brand: "+brand+"\n"+
+    "Product: "+p.name+"\n"+
+    "Size: "+size+"\n"+
+    "Price: ₹"+p.price+"\n"+
+    "Payment: "+p.payment+"\n\n"+
+    "Please confirm availability.";
+
+  window.location.href =
+    "https://wa.me/"+whatsapp+
+    "?text="+encodeURIComponent(message);
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
