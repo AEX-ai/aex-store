@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +10,7 @@
 body{
   margin:0;
   background:#101010;
-  color:#fff;
+  color:white;
   font-family:Arial,sans-serif;
 }
 header{
@@ -56,7 +55,7 @@ main{
   gap:12px;
 }
 .brand{
-  padding:25px 12px;
+  padding:12px;
   background:#1b1b1b;
   border:1px solid #333;
   border-radius:14px;
@@ -68,9 +67,17 @@ main{
   border-color:#ff3030;
   background:#291111;
 }
+.brand img{
+  width:100%;
+  max-width:150px;
+  aspect-ratio:1;
+  object-fit:contain;
+  border-radius:10px;
+  margin-bottom:10px;
+}
 .brand strong{
   display:block;
-  font-size:20px;
+  font-size:18px;
 }
 small{color:#aaa}
 .products{
@@ -119,7 +126,7 @@ select{
   padding:13px;
   border-radius:8px;
   font-weight:bold;
-  color:#fff;
+  color:white;
   cursor:pointer;
 }
 footer{
@@ -130,7 +137,6 @@ footer{
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -151,12 +157,18 @@ footer{
   <div class="brands">
     <button class="brand active"
       onclick="showBrand('sneakers',this)">
+      <img
+        src="476471430_2094467487735329_303135379721513409_n%20(1).jpg"
+        alt="Shipperz.aex logo">
       <strong>Shipperz.aex</strong>
       <small>Sneaker collection</small>
     </button>
 
     <button class="brand"
       onclick="showBrand('arc',this)">
+      <img
+        src="774665080_18080330018409750_6601900192730671055_n.jpg"
+        alt="AEX ARC logo">
       <strong>AEX ARC</strong>
       <small>Anime streetwear</small>
     </button>
@@ -176,7 +188,7 @@ footer{
 const whatsapp = "916290603792";
 
 const catalogue = {
-  sneakers: [
+  sneakers:[
     {
       name:"Retro 4",
       price:2199,
@@ -192,7 +204,7 @@ const catalogue = {
       icon:"👟"
     }
   ],
-  arc: [
+  arc:[
     {
       name:"Anime Graphic Tee",
       price:749,
@@ -235,13 +247,11 @@ function renderProducts(){
           <h3>${p.name}</h3>
           <div class="price">₹${p.price}</div>
           <small>${p.payment}</small>
-
           <select id="size${i}">
             ${p.sizes.map(s=>
               `<option>${s}</option>`
             ).join("")}
           </select>
-
           <button class="order"
             onclick="orderProduct(${i})">
             Order on WhatsApp
